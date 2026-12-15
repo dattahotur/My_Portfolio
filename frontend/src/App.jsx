@@ -68,10 +68,11 @@ export default function App() {
 
   // ── Project Details Data ──
   const projectDetails = {
+    portfolio: {"title": "Personal Portfolio Website", "image": "/images/projects_images/portfolio.png", "description": "A responsive portfolio with an interactive terminal and a contact form that sends email through Nodemailer.", "challenges": ["Built responsive layouts for desktop and mobile.", "Connected the contact form to a Node.js email service.", "Deployed the frontend on Vercel and the backend on Render."], "tech": ["HTML", "CSS", "JavaScript", "Node.js", "Nodemailer"], "demoUrl": "https://myprotfolio-gray-six.vercel.app/", "githubUrl": "https://github.com/dattahotur/My_Portfolio"},
     sharemyfood: {
-      title: "ShareMyFood",
+      title: "Food Redistribution and Donation Management Platform",
       image: "/images/projects_images/sharemyfood.jpeg",
-      description: "A MERN microservices-based food waste reduction platform connecting food donors, users, NGOs, and delivery partners. Implements order management, food donation workflows, secure JWT authentication, real-time notifications, and MongoDB integration. Connects directly to the companion Deliver My Food portal for dispatch and delivery tracking.",
+      description: "Restaurants can donate surplus food to NGOs through the donation platform. I built REST APIs, implemented role-based access with JWTs and deployed the services on Vercel and Render.",
       challenges: [
         "Designed and implemented 5 distinct microservices (User, Recipe, Order, Notification, Delivery) operating behind a centralized API Gateway.",
         "Built a robust delivery partner workflow with real-time status updates, rating prompts, and warning banners for platform policy enforcement.",
@@ -83,9 +84,9 @@ export default function App() {
       githubUrl: "https://github.com/dattahotur/ShareMyFood_APP"
     },
     delivermyfood: {
-      title: "Deliver My Food",
+      title: "Food Delivery and Logistics Management System",
       image: "/images/projects_images/deliveryapp.png",
-      description: "A MERN delivery partner management platform integrated with ShareMyFood for real-time food delivery operations. Operating as a companion driver app for ShareMyFood, it polls the central API gateway to fetch pending dispatches, manages the delivery lifecycle, and synchronizes order states back to ShareMyFood while processing wallet earnings and payouts.",
+      description: "Delivery partners use this app to manage assignments, track orders and update delivery status through the donation platform’s API gateway. Operating as a companion driver app for Food Redistribution and Donation Management Platform, it polls the central API gateway to fetch pending dispatches, manages the delivery lifecycle, and synchronizes order states back to Food Redistribution and Donation Management Platform while processing wallet earnings and payouts.",
       challenges: [
         "Constructed a status-machine for order tracking (Pending -> Accepted -> Picked Up -> Delivered) preventing race conditions during claims.",
         "Implemented a robust direct withdrawal portal supporting instant payouts via Bank Account/UPI with strict format validation.",
@@ -94,68 +95,172 @@ export default function App() {
       ],
       tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "Axios", "REST API", "Microservices", "Lucide Icons"],
       demoUrl: "https://deliver-my-food-dn92xfonu-dattas-projects-41fd6ae5.vercel.app",
-      githubUrl: "https://github.com/dattahotur/your-delivery-repo"
+      githubUrl: "https://github.com/dattahotur/Deliver_My_Food_APP"
     }
   };
 
   // ── Skill Categories List ──
   const skillCategories = [
-    {
-      category: "Frontend",
-      skills: [
-        { name: "HTML5", filter: "frontend" },
-        { name: "CSS3", filter: "frontend" },
-        { name: "JavaScript", filter: "frontend" },
-        { name: "Responsive UI", filter: "frontend" }
-      ]
-    },
-    {
-      category: "Backend",
-      skills: [
-        { name: "Node.js", filter: "nodejs" },
-        { name: "Express.js", filter: "expressjs" },
-        { name: "Java", filter: "java" }
-      ]
-    },
-    {
-      category: "Databases",
-      skills: [
-        { name: "MongoDB", filter: "mongodb" },
-        { name: "Mongoose", filter: "mongodb" },
-        { name: "SQL", filter: "tools" }
-      ]
-    },
-    {
-      category: "Frameworks",
-      skills: [
-        { name: "React.js", filter: "react" }
-      ]
-    },
-    {
-      category: "Tools",
-      skills: [
-        { name: "Git & GitHub", filter: "tools" },
-        { name: "Docker", filter: "tools" },
-        { name: "Postman", filter: "tools" },
-        { name: "Node NPM", filter: "tools" }
-      ]
-    },
-    {
-      category: "APIs",
-      skills: [
-        { name: "REST APIs", filter: "expressjs" },
-        { name: "API Gateways", filter: "nodejs" }
-      ]
-    }
-  ];
+  {
+    "category": "Languages",
+    "skills": [
+      {
+        "name": "Java",
+        "filter": ""
+      },
+      {
+        "name": "Python",
+        "filter": ""
+      },
+      {
+        "name": "JavaScript",
+        "filter": "frontend"
+      }
+    ]
+  },
+  {
+    "category": "Frontend",
+    "skills": [
+      {
+        "name": "React.js",
+        "filter": "react"
+      },
+      {
+        "name": "Bootstrap",
+        "filter": ""
+      },
+      {
+        "name": "HTML",
+        "filter": "frontend"
+      },
+      {
+        "name": "CSS",
+        "filter": "frontend"
+      }
+    ]
+  },
+  {
+    "category": "Backend",
+    "skills": [
+      {
+        "name": "Node.js",
+        "filter": "nodejs"
+      },
+      {
+        "name": "Express.js",
+        "filter": "expressjs"
+      },
+      {
+        "name": "REST APIs",
+        "filter": "mongodb"
+      },
+      {
+        "name": "Microservices",
+        "filter": "mongodb"
+      },
+      {
+        "name": "JWT",
+        "filter": "mongodb"
+      }
+    ]
+  },
+  {
+    "category": "Databases",
+    "skills": [
+      {
+        "name": "MongoDB",
+        "filter": "mongodb"
+      },
+      {
+        "name": "MySQL",
+        "filter": ""
+      }
+    ]
+  },
+  {
+    "category": "Core CS",
+    "skills": [
+      {
+        "name": "DSA",
+        "filter": ""
+      },
+      {
+        "name": "OOP",
+        "filter": ""
+      },
+      {
+        "name": "DBMS",
+        "filter": ""
+      },
+      {
+        "name": "Operating Systems",
+        "filter": ""
+      },
+      {
+        "name": "Computer Networks",
+        "filter": ""
+      }
+    ]
+  },
+  {
+    "category": "Tools & Cloud",
+    "skills": [
+      {
+        "name": "Git",
+        "filter": "tools"
+      },
+      {
+        "name": "GitHub",
+        "filter": "tools"
+      },
+      {
+        "name": "VS Code",
+        "filter": ""
+      },
+      {
+        "name": "Vercel",
+        "filter": "tools"
+      },
+      {
+        "name": "Render",
+        "filter": "tools"
+      },
+      {
+        "name": "Cloud fundamentals",
+        "filter": ""
+      }
+    ]
+  },
+  {
+    "category": "AI tools",
+    "skills": [
+      {
+        "name": "ChatGPT",
+        "filter": ""
+      },
+      {
+        "name": "Claude",
+        "filter": ""
+      },
+      {
+        "name": "Google Antigravity",
+        "filter": ""
+      },
+      {
+        "name": "Cursor",
+        "filter": ""
+      }
+    ]
+  }
+];
 
   // ── Projects List ──
   const projects = [
     {
       id: "sharemyfood",
-      title: "ShareMyFood",
+      title: "Food Redistribution and Donation Management Platform",
       image: "/images/projects_images/sharemyfood.jpeg",
-      desc: "A MERN microservices-based food waste reduction platform connecting food donors, users, NGOs, and delivery partners. Implements order management, food donation workflows, secure JWT authentication, real-time notifications, and MongoDB integration. Connects directly to the companion Deliver My Food portal for dispatch and delivery tracking.",
+      desc: "Restaurants can donate surplus food to NGOs through the donation platform. I built REST APIs, implemented role-based access with JWTs and deployed the services on Vercel and Render.",
       techs: ["React", "Node.js", "MongoDB", "Express.js"],
       dataTech: "react nodejs expressjs mongodb frontend tools",
       github: "https://github.com/dattahotur/ShareMyFood_APP",
@@ -163,14 +268,15 @@ export default function App() {
     },
     {
       id: "delivermyfood",
-      title: "Deliver My Food",
+      title: "Food Delivery and Logistics Management System",
       image: "/images/projects_images/deliveryapp.png",
-      desc: "A MERN delivery partner management platform integrated with ShareMyFood for real-time food delivery operations.",
+      desc: "Delivery partners use this app to manage assignments, track orders and update delivery status through the donation platform’s API gateway.",
       techs: ["React", "Express.js", "MongoDB", "JWT"],
       dataTech: "react nodejs expressjs mongodb frontend tools",
-      github: "https://github.com/dattahotur/your-delivery-repo",
+      github: "https://github.com/dattahotur/Deliver_My_Food_APP",
       demo: "https://deliver-my-food-dn92xfonu-dattas-projects-41fd6ae5.vercel.app"
-    }
+    },
+    {"id": "portfolio", "title": "Personal Portfolio Website", "image": "/images/projects_images/portfolio.png", "desc": "A responsive portfolio with an interactive terminal and a contact form that sends email through Nodemailer.", "techs": ["HTML", "CSS", "JavaScript", "Node.js", "Nodemailer"], "dataTech": "react frontend nodejs expressjs tools", "github": "https://github.com/dattahotur/My_Portfolio", "demo": "https://myprotfolio-gray-six.vercel.app/"}
   ];
 
   // ── CLI Terminal Commands ──
@@ -198,8 +304,8 @@ export default function App() {
       whoami: () => {
         setTerminalHistory(prev => [
           ...prev,
-          { text: "<span class='highlight'>Gargeya Datta Hotur</span> - Aspiring Full Stack Developer", type: "success" },
-          { text: "B.Tech Final Year Student & MERN Stack developer passionate about clean UI and efficient backend architectures.", type: "system" },
+          { text: "<span class='highlight'>Gargeya Datta Hotur</span> - Software Developer", type: "success" },
+          { text: "B.Tech CSE, Srinivas University, 2027 | CGPA 8.33/10", type: "system" },
           { text: "Location: Andhra Pradesh, India", type: "system" }
         ]);
       },
@@ -209,25 +315,23 @@ export default function App() {
           { text: "Technical Skills:", type: "highlight" },
           { text: "  Frontend  : HTML, CSS, JavaScript (ES6+), React.js", type: "system" },
           { text: "  Backend   : Node.js, Express.js, REST APIs", type: "system" },
-          { text: "  Databases : MongoDB, Mongoose, SQL", type: "system" },
-          { text: "  Languages : Java, JavaScript", type: "system" },
-          { text: "  Tools     : Git & GitHub, Postman, Docker, Node NPM", type: "system" }
+          { text: "  Databases : MongoDB, MySQL", type: "system" },
+          { text: "  Languages : Java, Python, JavaScript", type: "system" },
+          { text: "  Tools     : Git & GitHub, VS Code, Vercel, Render", type: "system" }
         ]);
       },
       projects: () => {
         setTerminalHistory(prev => [
           ...prev,
           { text: "My Key Projects:", type: "highlight" },
-          { text: "1. <span class='highlight'>ShareMyFood</span>: A MERN microservices-based food waste reduction platform connecting food donors, users, NGOs, and delivery partners. Connects directly to the companion Deliver My Food portal for dispatch and delivery tracking.", type: "success" },
-          { text: "   Tech: React.js, Node.js, Express.js, MongoDB, Docker, API Gateway", type: "system" },
-          { text: "2. <span class='highlight'>Deliver My Food</span>: A MERN delivery partner management platform integrated with ShareMyFood for real-time food delivery operations.", type: "success" },
-          { text: "   Tech: React.js, Node.js, Express.js, MongoDB, REST API", type: "system" }
+          ...projects.map((p, i) => ({ text: `${i + 1}. ${p.title} — ${p.desc}`, type: "success" }))
         ]);
       },
       contact: () => {
         setTerminalHistory(prev => [
           ...prev,
           { text: "Connect with me:", type: "highlight" },
+          { text: "LeetCode: <a href='https://leetcode.com/u/dattahotur/'>dattahotur</a>", type: "system" },
           { text: "  Email    : <a href='mailto:dattahotur369@gmail.com' style='color:#f59e0b;'>dattahotur369@gmail.com</a>", type: "system" },
           { text: "  GitHub   : <a href='https://github.com/dattahotur' target='_blank' style='color:#f59e0b;'>github.com/dattahotur</a>", type: "system" },
           { text: "  LinkedIn : <a href='https://www.linkedin.com/in/gargeya-datta-hotur-7ab80a322' target='_blank' style='color:#f59e0b;'>linkedin.com/in/gargeya-datta-hotur-7ab80a322</a>", type: "system" }
@@ -309,7 +413,7 @@ export default function App() {
 
   // ── Typing Effect Loop ──
   useEffect(() => {
-    const titles = ["Full Stack Developer", "MERN Stack Developer", "Java Programmer"];
+    const titles = ["Full Stack Developer", "Software Developer", "Java Programmer"];
     let titleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
@@ -408,7 +512,7 @@ export default function App() {
           <a href="#hero" onClick={() => setIsMobileMenuOpen(false)}>Home</a>
           <a href="#about" onClick={() => setIsMobileMenuOpen(false)}>about</a>
           <a href="#skills" onClick={() => setIsMobileMenuOpen(false)}>skills</a>
-          <a href="#timeline" onClick={() => setIsMobileMenuOpen(false)}>journey</a>
+          <a href="#timeline" onClick={() => setIsMobileMenuOpen(false)}>education</a>
           <a href="#projects" onClick={() => setIsMobileMenuOpen(false)}>projects</a>
           <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>contact</a>
         </nav>
@@ -417,18 +521,13 @@ export default function App() {
       {/* ================= HERO SECTION ================= */}
       <section id="hero" className="hero-container">
         <div className="hero-content">
-          <h1>Architecting Scalable Full-Stack Solutions</h1>
+          <h1>Gargeya Datta Hotur</h1>
           <h2 className="hero-subtitle">
             <span className="typing-text">{typingText}</span>
             <span className="typing-cursor">|</span>
           </h2>
           <p>
-            B.Tech Final Year student and aspiring Full Stack Developer passionate
-            about designing and developing modern web applications with clean user
-            interfaces and efficient backend systems. Skilled in React, Node.js,
-            MongoDB, and Java, with a strong focus on creating scalable,
-            responsive, and user-centric digital experiences through continuous
-            learning, real-world project development, and solving practical
+            I'm a Computer Science Engineering student at Srinivas University, graduating in 2027. I built two connected apps that help restaurants donate surplus food and delivery partners track each order.
             problems through innovative technology solutions.
           </p>
 
@@ -436,7 +535,7 @@ export default function App() {
             <a href="#projects" className="btn-primary">
               View Projects
             </a>
-            <a href="resume.pdf" download className="btn-secondary">
+            <a href="/Datta_Software_Developer_Resume%20%281%29.pdf" download="Gargeya_Datta_Hotur_Resume.pdf" className="btn-secondary">
               Download Resume
             </a>
           </div>
@@ -451,12 +550,7 @@ export default function App() {
       <section id="about">
         <h1>About Me</h1>
         <p>
-          Turning ideas into powerful web applications is what motivates me every
-          day. I enjoy building responsive interfaces and efficient backend
-          architectures. Focused on creating scalable, clean, and user-centric
-          digital experiences. Passionate about innovation, problem-solving, and
-          modern web technologies. Always learning, experimenting, and growing
-          as a Full Stack Developer.
+          I work with Java, Python and JavaScript. For the food donation platform, I built REST APIs with Node.js and Express, stored donations in MongoDB and used JWTs to control access by role. I'm exploring generative and agentic AI and looking for software development, full-stack or graduate engineer trainee roles.
         </p>
         <div className="about-cards">
           <div className="card">
@@ -481,20 +575,20 @@ export default function App() {
       {/* ================= STATS SECTION ================= */}
       <section id="stats">
         <div className="stat-card">
-          <h2>3+</h2>
-          <p>Major Projects</p>
+          <h2>3</h2>
+          <p>Featured Projects</p>
         </div>
         <div className="stat-card">
-          <h2>6+</h2>
-          <p>Microservices Built</p>
+          <h2>3</h2>
+          <p>Programming Languages</p>
         </div>
         <div className="stat-card">
           <h2>10+</h2>
           <p>Technologies Used</p>
         </div>
         <div className="stat-card">
-          <h2>100%</h2>
-          <p>Learning Mindset</p>
+          <h2>8.33</h2>
+          <p>CGPA / 10</p>
         </div>
       </section>
 
@@ -512,7 +606,8 @@ export default function App() {
                   <div
                     key={sIdx}
                     className={`skill-pill ${activeFilter === skill.filter ? "active-filter" : ""}`}
-                    onClick={() => handleSkillClick(skill.filter)}
+                    onClick={skill.filter ? () => handleSkillClick(skill.filter) : undefined}
+                    style={skill.filter ? undefined : { cursor: "default" }}
                   >
                     {skill.name}
                   </div>
@@ -525,54 +620,29 @@ export default function App() {
 
       {/* ================= JOURNEY TIMELINE ================= */}
       <section id="timeline">
-        <h1>My Journey</h1>
+        <h1>Education</h1>
         <div className="timeline-container">
           <div className="timeline-line"></div>
 
           <div className="timeline-item left">
             <div className="timeline-content">
-              <span className="timeline-date">2022 - Present</span>
-              <h3>B.Tech in Computer Science</h3>
-              <p>
-                Developing deep foundations in data structures, algorithms, and
-                software engineering principles at university while maintaining a
-                strong academic focus.
-              </p>
+              <span className="timeline-date">2023 – 2027</span>
+              <h3>B.Tech in Computer Science Engineering</h3>
+              <p>Srinivas University Institute of Engineering Technology, Mangalore · CGPA 8.33/10. Coursework includes data structures, algorithms, OOP, DBMS, operating systems and computer networks.</p>
             </div>
           </div>
-
           <div className="timeline-item right">
             <div className="timeline-content">
-              <span className="timeline-date">2024</span>
-              <h3>Exploring Web Development</h3>
-              <p>
-                Mastered modern JavaScript, HTML5, CSS3, responsive layout design,
-                and started building dynamic frontends using React.js.
-              </p>
+              <span className="timeline-date">2021 – 2023</span>
+              <h3>Pre-University Course (PCMC)</h3>
+              <p>New Sri Chaitanya PU College, Ballari · 88.66%</p>
             </div>
           </div>
-
           <div className="timeline-item left">
             <div className="timeline-content">
-              <span className="timeline-date">2025</span>
-              <h3>Microservices & Full-Stack Mastery</h3>
-              <p>
-                Architected and built ShareMyFood—a microservices-based web
-                application utilizing Express, MongoDB, Node.js, API Gateways,
-                and atomic state synchronization.
-              </p>
-            </div>
-          </div>
-
-          <div className="timeline-item right">
-            <div className="timeline-content">
-              <span className="timeline-date">2026</span>
-              <h3>Advanced Agentic Systems & Payout Platforms</h3>
-              <p>
-                Optimized microservices, fixed race conditions in claims
-                handling, and integrated secure validation constraints for
-                delivery payouts on RidePartner.
-              </p>
+              <span className="timeline-date">2020 – 2021</span>
+              <h3>SSLC</h3>
+              <p>Indus Montessori High School, Kurnool · 95.17%</p>
             </div>
           </div>
         </div>
@@ -805,6 +875,7 @@ export default function App() {
                 <a href="https://www.linkedin.com/in/gargeya-datta-hotur-7ab80a322" target="_blank" rel="noreferrer">
                   linkedin.com/in/gargeya-datta-hotur-7ab80a322
                 </a>
+                <p><a href="https://leetcode.com/u/dattahotur/">LeetCode · dattahotur</a></p>
               </div>
             </div>
 
@@ -884,7 +955,7 @@ export default function App() {
       {/* ================= FOOTER ================= */}
       <footer id="footer">
         <h3>Gargeya Datta Hotur</h3>
-        <p>Full Stack Developer | B.Tech Final Year Student</p>
+        <p>Software Developer | B.Tech CSE · 2027</p>
         <div className="footer-links">
           <a href="https://github.com/dattahotur" target="_blank" rel="noreferrer">
             GitHub
