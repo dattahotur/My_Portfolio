@@ -37,7 +37,9 @@ const LinkedinIcon = (props) => (
   </svg>
 );
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5001";
+const contactEndpoint = import.meta.env.DEV
+  ? (import.meta.env.VITE_API_URL || "http://localhost:5001") + "/contact"
+  : "/api/contact";
 
 export default function App() {
   // ── States ──
@@ -467,7 +469,8 @@ export default function App() {
     setFormStatus({ type: "", message: "" });
 
     try {
-      const response = await fetch(`${API_URL}/contact`, {
+      const response = await fetch(contactEndpoint, {
+        signal: AbortSignal.timeout(20000),
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -485,7 +488,7 @@ export default function App() {
       }
     } catch (error) {
       console.error(error);
-      setFormStatus({ type: "error", message: "Failed to connect to the server." });
+      setFormStatus({ type: "error", message: "Delivery could not be confirmed. Your message is still here." });
     } finally {
       setIsSubmitting(false);
     }
@@ -589,6 +592,10 @@ export default function App() {
         <div className="stat-card">
           <h2>8.33</h2>
           <p>CGPA / 10</p>
+        </div>
+        <div className="stat-card">
+          <h2>80+</h2>
+          <p>LeetCode Problems Solved</p>
         </div>
       </section>
 
@@ -935,7 +942,7 @@ export default function App() {
               </button>
 
               {formStatus.message && (
-                <p
+                <p role="status"
                   style={{
                     marginTop: "15px",
                     color: formStatus.type === "success" ? "#22c55e" : "#ef4444",
@@ -944,6 +951,12 @@ export default function App() {
                   }}
                 >
                   {formStatus.message}
+                  {formStatus.type === "error" && (
+                    <>{" "}<a style={{color: "inherit", textDecoration: "underline"}}
+                      href={`mailto:dattahotur369@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(formData.message)}`}>
+                      Open your email app
+                    </a></>
+                  )}
                 </p>
               )}
             </form>
