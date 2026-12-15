@@ -155,7 +155,7 @@ section{
     padding: 100px 8%;
 }
 
-section h1{
+section > h2 {
     text-align: center;
 
     font-size: 50px;
@@ -415,7 +415,7 @@ section h1{
     padding: 25px;
 }
 
-.project-content h2{
+.project-content h3{
 
     color: #f59e0b;
 
@@ -517,7 +517,7 @@ section h1{
 
 /* TITLE */
 
-#contact h1{
+#contact > h2{
 
     text-align: center;
 
@@ -765,7 +765,7 @@ section h1{
         flex-direction: column;
     }
 
-    #contact h1{
+    #contact > h2{
 
         font-size: 45px;
     }
@@ -903,7 +903,7 @@ section h1{
     #stats .stat-card { width: min(28%, 220px); padding-inline: 12px; }
 }
 
-.stat-card h2{
+.stat-card strong{
     color:#f59e0b;
     font-size:42px;
     margin-bottom:10px;
@@ -1467,7 +1467,7 @@ section h1{
     section {
         padding: 60px 5%;
     }
-    section h1 {
+    section > h2 {
         font-size: 28px;
         margin-bottom: 30px;
     }
@@ -1504,7 +1504,7 @@ section h1{
     .project-content {
         padding: 15px;
     }
-    .project-content h2 {
+    .project-content h3 {
         font-size: 20px;
     }
     .project-content p {
@@ -1561,7 +1561,7 @@ section h1{
         max-width: 280px;
         padding: 20px;
     }
-    .stat-card h2 {
+    .stat-card strong {
         font-size: 32px;
     }
 }
@@ -1668,4 +1668,23 @@ section h1{
     .nav-links a.nav-active {
         background: rgba(245, 158, 11, 0.15);
     }
+}
+.stat-card strong { display:block; font-weight:800; }
+a.stat-card { text-decoration:none; color:inherit; }
+a.stat-card:focus-visible { outline:3px solid #f59e0b; outline-offset:4px; }
+a.stat-card:hover p { text-decoration:underline; }
+.project-content h3, .modal-info h2 { text-wrap:balance; overflow-wrap:anywhere; line-height:1.25; }
+.contact-info, .contact-form, .contact-item, .contact-item > div, .form-field, .project-card { min-width:0; }
+.contact-item a, .contact-item p, .term-text { overflow-wrap:anywhere; }
+.contact-icon-wrapper { flex-shrink:0; }
+#contactForm .form-field { flex:1; }
+#contactForm label { display:block; font-size:15px; font-weight:600; color:#e2e8f0; margin-bottom:8px; }
+#contactForm > .form-field { margin-bottom:20px; }
+#contactForm .form-field :is(input, textarea) { margin-bottom:0; }
+@media (max-width: 600px) {
+  #contact .contact-container { grid-template-columns:minmax(0,1fr); width:100%; }
+  #contact .contact-info, #contact .contact-form { padding:20px 16px; width:100%; }
+  #contact .contact-item { padding:12px 8px; gap:10px; }
+  #contact .contact-item a { font-size:15px; }
+  #contactForm .input-group { flex-direction:column; }
 }

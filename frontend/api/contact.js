@@ -1,4 +1,20 @@
+import process from "node:process";
 import nodemailer from "nodemailer";
+
+
+// Bounded, in-memory limiter per running instance.
+const attempts = new Map();
+function allowed(ip) {
+  const now = Date.now();
+  const entry = attempts.get(ip);
+  if (entry && entry.until > now) return ++entry.count <= 3;
+  if (attempts.size >= 5000) {
+    for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key);
+    if (attempts.size >= 5000) return false;
+  }
+  attempts.set(ip, { count: 1, until: now + 600000 });
+  return true;
+}
 
 export default async function contact(req, res) {
   const fail = (status, message) => res.status(status).json({ success: false, message });
@@ -6,6 +22,9 @@ export default async function contact(req, res) {
   if (req.headers["content-type"]?.split(";")[0] !== "application/json") {
     return fail(415, "Expected JSON.");
   }
+  const ip = req.headers["x-vercel-forwarded-for"]?.split(",")[0].trim() || req.socket?.remoteAddress;
+  if (!allowed(ip)) return fail(429, "Too many attempts. Please wait ten minutes.");
+  if (req.body?.website) return fail(400, "Unable to accept this submission.");
   const { name, email, subject, message } = req.body ?? {};
   if ([name, email, subject, message].some(v => typeof v !== "string" || !v.trim()) ||
       name.length > 120 || subject.length > 200 || message.length > 5000 ||

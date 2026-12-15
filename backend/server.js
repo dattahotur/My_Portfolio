@@ -26,7 +26,7 @@ app.use(cors({
   origin: allowedOrigin || true,
   credentials: true
 }));
-app.use(express.json());
+app.use(express.json({ limit: "32kb" }));
 
 /* Home Route */
 
@@ -36,67 +36,54 @@ app.get("/", (req, res) => {
 
 /* Contact Route */
 
+
+// Bounded, in-memory limiter per running instance.
+const attempts = new Map();
+function allowed(ip) {
+  const now = Date.now();
+  const entry = attempts.get(ip);
+  if (entry && entry.until > now) return ++entry.count <= 3;
+  if (attempts.size >= 5000) {
+    for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key);
+    if (attempts.size >= 5000) return false;
+  }
+  attempts.set(ip, { count: 1, until: now + 600000 });
+  return true;
+}
+
 app.post("/contact", async (req, res) => {
-
-    console.log("CONTACT ROUTE HIT");
-    console.log(req.body);
-
-    const { name, email, subject, message } = req.body;
-
-    try {
-
-        const transporter = nodemailer.createTransport({
-            host: "smtp.gmail.com",
-            port: 587,
-            secure: false,
-            auth: {
-                user: process.env.EMAIL_USER,
-                pass: process.env.EMAIL_PASS,
-            },
-        });
-
-        await transporter.sendMail({
-
-            from: process.env.EMAIL_USER,
-
-            replyTo: email,
-
-            to: process.env.EMAIL_USER,
-
-            subject: `Portfolio Contact: ${subject}`,
-
-            html: `
-                <h2>New Portfolio Message</h2>
-
-                <p><strong>Name:</strong> ${name}</p>
-
-                <p><strong>Email:</strong> ${email}</p>
-
-                <p><strong>Subject:</strong> ${subject}</p>
-
-                <p><strong>Message:</strong></p>
-
-                <p>${message}</p>
-            `
-        });
-
-        console.log("EMAIL SENT");
-
-        res.status(200).json({
-            success: true,
-            message: "Message sent successfully"
-        });
-
-    } catch (error) {
-
-        console.error("EMAIL ERROR:");
-        console.error(error);
-
-        res.status(500).json({
-            success: false,
-            message: "Failed to send message"
-        });
-    }
+  const fail = (status, message) => res.status(status).json({ success: false, message });
+  if (req.method !== "POST") return fail(405, "Use POST.");
+  if (req.headers["content-type"]?.split(";")[0] !== "application/json") {
+    return fail(415, "Expected JSON.");
+  }
+  const ip = req.ip;
+  if (!allowed(ip)) return fail(429, "Too many attempts. Please wait ten minutes.");
+  if (req.body?.website) return fail(400, "Unable to accept this submission.");
+  const { name, email, subject, message } = req.body ?? {};
+  if ([name, email, subject, message].some(v => typeof v !== "string" || !v.trim()) ||
+      name.length > 120 || subject.length > 200 || message.length > 5000 ||
+      email.length > 254 || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) ||
+      /[\r\n]/.test(subject)) {
+    return fail(400, "Check your details and keep your message under 5,000 characters.");
+  }
+  const { EMAIL_USER: user, EMAIL_PASS: pass } = process.env;
+  if (!user || !pass) return fail(503, "Email delivery is unavailable.");
+  const mailer = nodemailer.createTransport({
+    host: "smtp.gmail.com", port: 587, secure: false, requireTLS: true,
+    auth: { user, pass }, connectionTimeout: 7000, greetingTimeout: 5000, socketTimeout: 10000
+  });
+  try {
+    await mailer.sendMail({
+      from: user, to: user, replyTo: email,
+      subject: "Portfolio Contact: " + subject,
+      text: name + " <" + email + ">\n\n" + message
+    });
+    return res.status(200).json({ success: true });
+  } catch (err) {
+    console.error("Contact delivery failed", err.code, err.responseCode);
+    return fail(502, "Could not confirm email delivery.");
+  }
 });
 
 /* Start Server */
@@ -109,4 +96,4 @@ server.on("error", (err) => {
     console.error("SERVER ERROR:");
     console.error(err);
 });
-
+

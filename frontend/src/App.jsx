@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Mail, MapPin, Send } from "lucide-react";
 
 // Custom SVG Brand Icons since Lucide v1.x does not include brand logos
@@ -70,11 +70,11 @@ export default function App() {
 
   // ── Project Details Data ──
   const projectDetails = {
-    portfolio: {"title": "Personal Portfolio Website", "image": "/images/projects_images/portfolio.png", "description": "A responsive portfolio with an interactive terminal and a contact form that sends email through Nodemailer.", "challenges": ["Built responsive layouts for desktop and mobile.", "Connected the contact form to a Node.js email service.", "Deployed the frontend on Vercel and the backend on Render."], "tech": ["HTML", "CSS", "JavaScript", "Node.js", "Nodemailer"], "demoUrl": "https://myprotfolio-gray-six.vercel.app/", "githubUrl": "https://github.com/dattahotur/My_Portfolio"},
+    portfolio: {"title": "Personal Portfolio Website", "image": "/images/projects_images/portfolio.png", "description": "I built an interactive terminal and a contact form that sends email with Nodemailer.", "challenges": ["Built responsive layouts for desktop and mobile.", "Connected the contact form to a Node.js email service.", "Deployed the frontend on Vercel and the backend on Render."], "tech": ["HTML", "CSS", "JavaScript", "Node.js", "Nodemailer"], "demoUrl": "https://myprotfolio-gray-six.vercel.app/", "githubUrl": "https://github.com/dattahotur/My_Portfolio"},
     sharemyfood: {
       title: "Food Redistribution and Donation Management Platform",
       image: "/images/projects_images/sharemyfood.jpeg",
-      description: "Restaurants can donate surplus food to NGOs through the donation platform. I built REST APIs, implemented role-based access with JWTs and deployed the services on Vercel and Render.",
+      description: "I built REST APIs and role-based access so restaurants can offer surplus food and NGOs can claim it.",
       challenges: [
         "Designed and implemented 5 distinct microservices (User, Recipe, Order, Notification, Delivery) operating behind a centralized API Gateway.",
         "Built a robust delivery partner workflow with real-time status updates, rating prompts, and warning banners for platform policy enforcement.",
@@ -88,7 +88,7 @@ export default function App() {
     delivermyfood: {
       title: "Food Delivery and Logistics Management System",
       image: "/images/projects_images/deliveryapp.png",
-      description: "Delivery partners use this app to manage assignments, track orders and update delivery status through the donation platform’s API gateway. Operating as a companion driver app for Food Redistribution and Donation Management Platform, it polls the central API gateway to fetch pending dispatches, manages the delivery lifecycle, and synchronizes order states back to Food Redistribution and Donation Management Platform while processing wallet earnings and payouts.",
+      description: "I connected order assignment and tracking through an API gateway so drivers can update delivery status.",
       challenges: [
         "Constructed a status-machine for order tracking (Pending -> Accepted -> Picked Up -> Delivered) preventing race conditions during claims.",
         "Implemented a robust direct withdrawal portal supporting instant payouts via Bank Account/UPI with strict format validation.",
@@ -262,7 +262,7 @@ export default function App() {
       id: "sharemyfood",
       title: "Food Redistribution and Donation Management Platform",
       image: "/images/projects_images/sharemyfood.jpeg",
-      desc: "Restaurants can donate surplus food to NGOs through the donation platform. I built REST APIs, implemented role-based access with JWTs and deployed the services on Vercel and Render.",
+      desc: "I built REST APIs and role-based access so restaurants can offer surplus food and NGOs can claim it.",
       techs: ["React", "Node.js", "MongoDB", "Express.js"],
       dataTech: "react nodejs expressjs mongodb frontend tools",
       github: "https://github.com/dattahotur/ShareMyFood_APP",
@@ -272,13 +272,13 @@ export default function App() {
       id: "delivermyfood",
       title: "Food Delivery and Logistics Management System",
       image: "/images/projects_images/deliveryapp.png",
-      desc: "Delivery partners use this app to manage assignments, track orders and update delivery status through the donation platform’s API gateway.",
+      desc: "I connected order assignment and tracking through an API gateway so drivers can update delivery status.",
       techs: ["React", "Express.js", "MongoDB", "JWT"],
       dataTech: "react nodejs expressjs mongodb frontend tools",
       github: "https://github.com/dattahotur/Deliver_My_Food_APP",
       demo: "https://deliver-my-food-dn92xfonu-dattas-projects-41fd6ae5.vercel.app"
     },
-    {"id": "portfolio", "title": "Personal Portfolio Website", "image": "/images/projects_images/portfolio.png", "desc": "A responsive portfolio with an interactive terminal and a contact form that sends email through Nodemailer.", "techs": ["HTML", "CSS", "JavaScript", "Node.js", "Nodemailer"], "dataTech": "react frontend nodejs expressjs tools", "github": "https://github.com/dattahotur/My_Portfolio", "demo": "https://myprotfolio-gray-six.vercel.app/"}
+    {"id": "portfolio", "title": "Personal Portfolio Website", "image": "/images/projects_images/portfolio.png", "desc": "I built an interactive terminal and a contact form that sends email with Nodemailer.", "techs": ["HTML", "CSS", "JavaScript", "Node.js", "Nodemailer"], "dataTech": "react frontend nodejs expressjs tools", "github": "https://github.com/dattahotur/My_Portfolio", "demo": "https://myprotfolio-gray-six.vercel.app/"}
   ];
 
   // ── CLI Terminal Commands ──
@@ -347,7 +347,7 @@ export default function App() {
       }
     };
 
-    if (cmdHandlers[inputVal]) {
+    if (Object.hasOwn(cmdHandlers, inputVal)) {
       cmdHandlers[inputVal]();
     } else {
       setTerminalHistory(prev => [
@@ -475,7 +475,7 @@ export default function App() {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({ ...formData, website: e.currentTarget.elements.website.value })
       });
 
       const result = await response.json();
@@ -545,13 +545,13 @@ export default function App() {
         </div>
 
         <div className="hero-image-container">
-          <img id="photo" src="/images/datta.png" alt="my photo" />
+          <img id="photo" src="/images/datta.jpg" alt="Gargeya Datta Hotur" />
         </div>
       </section>
 
       {/* ================= ABOUT SECTION ================= */}
       <section id="about">
-        <h1>About Me</h1>
+        <h2>About Me</h2>
         <p>
           I work with Java, Python and JavaScript. For the food donation platform, I built REST APIs with Node.js and Express, stored donations in MongoDB and used JWTs to control access by role. I'm exploring generative and agentic AI and looking for software development, full-stack or graduate engineer trainee roles.
         </p>
@@ -578,30 +578,30 @@ export default function App() {
       {/* ================= STATS SECTION ================= */}
       <section id="stats">
         <div className="stat-card">
-          <h2>3</h2>
+          <strong>3</strong>
           <p>Featured Projects</p>
         </div>
         <div className="stat-card">
-          <h2>3</h2>
+          <strong>3</strong>
           <p>Programming Languages</p>
         </div>
         <div className="stat-card">
-          <h2>10+</h2>
+          <strong>10+</strong>
           <p>Technologies Used</p>
         </div>
         <div className="stat-card">
-          <h2>8.33</h2>
+          <strong>8.33</strong>
           <p>CGPA / 10</p>
         </div>
-        <div className="stat-card">
-          <h2>80+</h2>
+        <a href="https://leetcode.com/u/dattahotur/" target="_blank" rel="noopener noreferrer" className="stat-card">
+          <strong>80+</strong>
           <p>LeetCode Problems Solved</p>
-        </div>
+        </a>
       </section>
 
       {/* ================= SKILLS SECTION ================= */}
       <section id="skills">
-        <h1>My Skills</h1>
+        <h2>My Skills</h2>
         <div className="skills-categories-container">
           {skillCategories.map((cat, idx) => (
             <div key={idx} className="skills-category-row">
@@ -627,7 +627,7 @@ export default function App() {
 
       {/* ================= JOURNEY TIMELINE ================= */}
       <section id="timeline">
-        <h1>Education</h1>
+        <h2>Education</h2>
         <div className="timeline-container">
           <div className="timeline-line"></div>
 
@@ -657,7 +657,7 @@ export default function App() {
 
       {/* ================= PROJECTS SECTION ================= */}
       <section id="projects">
-        <h1>My Projects</h1>
+        <h2>My Projects</h2>
         <div className="projects-grid">
           {projects.map((project, index) => {
             const isMatch = activeFilter
@@ -683,12 +683,12 @@ export default function App() {
                   onClick={() => setActiveProject(project.id)}
                 />
                 <div className="project-content">
-                  <h2
+                  <h3
                     style={{ cursor: "pointer" }}
                     onClick={() => setActiveProject(project.id)}
                   >
                     {project.title}
-                  </h2>
+                  </h3>
                   <p>{project.desc}</p>
                   <div className="tech-stack">
                     {project.techs.map((tech, idx) => (
@@ -746,6 +746,9 @@ export default function App() {
           >
             <div id="terminalHistory">
               {terminalHistory.map((line, idx) => {
+                if (line.type === "command" || line.type === "error") {
+                  return <p key={idx} className={"term-text " + line.type}>{line.text}</p>;
+                }
                 if (line.type === "raw") {
                   return (
                     <div
@@ -767,7 +770,7 @@ export default function App() {
               <input
                 type="text"
                 id="terminalInput"
-                ref={terminalInputRef}
+                aria-label="Terminal command" ref={terminalInputRef}
                 value={terminalInput}
                 onChange={(e) => setTerminalInput(e.target.value)}
                 onKeyDown={(e) => {
@@ -835,7 +838,7 @@ export default function App() {
 
       {/* ================= CONTACT SECTION ================= */}
       <section id="contact">
-        <h1>Let's Connect</h1>
+        <h2>Let's Connect</h2>
         <p className="contact-subtitle">
           Open to internships, collaborations, and exciting Full Stack Development
           opportunities.
@@ -899,42 +902,47 @@ export default function App() {
           {/* RIGHT SIDE */}
           <div className="contact-form">
             <form id="contactForm" onSubmit={handleFormSubmit}>
+                <input name="website" type="text" hidden autoComplete="off" tabIndex={-1} />
               <div className="input-group">
+                <div className="form-field"><label htmlFor="name">Name</label>
                 <input
                   id="name"
                   type="text"
                   placeholder="Your Name"
                   value={formData.name}
                   onChange={handleInputChange}
-                  required
-                />
+                  maxLength={120} required
+                /></div>
+                <div className="form-field"><label htmlFor="email">Email</label>
                 <input
                   id="email"
                   type="email"
                   placeholder="Your Email"
                   value={formData.email}
                   onChange={handleInputChange}
-                  required
-                />
+                  maxLength={254} required
+                /></div>
               </div>
 
-              <input
+              <div className="form-field"><label htmlFor="subject">Subject</label>
+                <input
                 id="subject"
                 type="text"
                 placeholder="Subject"
                 value={formData.subject}
                 onChange={handleInputChange}
-                required
-              />
+                maxLength={200} required
+              /></div>
 
-              <textarea
+              <div className="form-field"><label htmlFor="message">Message</label>
+                <textarea
                 id="message"
                 rows="7"
                 placeholder="Write Your Message..."
                 value={formData.message}
                 onChange={handleInputChange}
-                required
-              ></textarea>
+                maxLength={5000} required
+              ></textarea></div>
 
               <button type="submit" disabled={isSubmitting} className="submit-btn">
                 <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
