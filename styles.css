@@ -1854,3 +1854,24 @@ a.stat-card:hover p { text-decoration:underline; }
   #contact .contact-item a { font-size:15px; }
   #contactForm .input-group { flex-direction:column; }
 }
+
+/* Keep the two-column contact area spacious on laptops. */
+@media (min-width: 951px) {
+  #contact { padding-inline: 6%; }
+  #contact .contact-container {
+    max-width: 1300px;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: clamp(28px, 3vw, 48px);
+  }
+  #contact .contact-info, #contact .contact-form {
+    padding: clamp(24px, 2.6vw, 40px);
+  }
+  #contactForm .input-group { gap: 22px; margin-bottom: 26px; }
+  #contactForm .input-group .form-field { margin-bottom: 0; }
+  #contactForm > .form-field { margin-bottom: 26px; }
+  #contactForm label { margin-bottom: 10px; }
+  #contactForm .field-error:empty { display: none; }
+  #contactForm textarea { display: block; resize: vertical; min-height: 144px; }
+  #contactForm > #subject { margin-bottom: 26px; }
+}

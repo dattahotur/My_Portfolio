@@ -1688,3 +1688,31 @@ a.stat-card:hover p { text-decoration:underline; }
   #contact .contact-item a { font-size:15px; }
   #contactForm .input-group { flex-direction:column; }
 }
+
+/* Keep the two-column contact area spacious on laptops. */
+@media (min-width: 951px) {
+  #contact { padding-inline: 6%; }
+  #contact .contact-container {
+    max-width: 1300px;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: clamp(28px, 3vw, 48px);
+  }
+  #contact .contact-info, #contact .contact-form {
+    padding: clamp(24px, 2.6vw, 40px);
+  }
+  #contactForm .input-group { gap: 22px; margin-bottom: 26px; }
+  #contactForm .input-group .form-field { margin-bottom: 0; }
+  #contactForm > .form-field { margin-bottom: 26px; }
+  #contactForm label { margin-bottom: 10px; }
+  #contactForm .field-error:empty { display: none; }
+  #contactForm textarea { display: block; resize: vertical; min-height: 144px; }
+  #contactForm > #subject { margin-bottom: 26px; }
+}
+
+@media (min-width: 901px) and (max-width: 1220px) {
+  header { padding-inline: 3vw; }
+  .profile-img { width: 27vw; }
+  .nav-links { gap: 1.4vw; }
+  .nav-links a { font-size: clamp(16px, 1.55vw, 18px); padding-inline: 0.9vw; }
+}
