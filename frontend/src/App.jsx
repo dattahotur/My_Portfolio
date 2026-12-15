@@ -875,7 +875,6 @@ export default function App() {
                 <a href="https://www.linkedin.com/in/gargeya-datta-hotur-7ab80a322" target="_blank" rel="noreferrer">
                   linkedin.com/in/gargeya-datta-hotur-7ab80a322
                 </a>
-                <p><a href="https://leetcode.com/u/dattahotur/">LeetCode · dattahotur</a></p>
               </div>
             </div>
 
