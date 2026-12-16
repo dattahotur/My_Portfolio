@@ -74,29 +74,29 @@ export default function App() {
     sharemyfood: {
       title: "Food Redistribution and Donation Management Platform",
       image: "/images/projects_images/sharemyfood.jpeg",
-      description: "I built REST APIs and role-based access so restaurants can offer surplus food and NGOs can claim it.",
+      description: "ShareMyFood lets donors list surplus meals and customers or verified NGOs reserve portions for pickup or delivery.",
       challenges: [
-        "Designed and implemented 5 distinct microservices (User, Recipe, Order, Notification, Delivery) operating behind a centralized API Gateway.",
-        "Built a robust delivery partner workflow with real-time status updates, rating prompts, and warning banners for platform policy enforcement.",
-        "Resolved critical race conditions in claiming food donations by implementing atomic database increments and decrements in the recipe service.",
-        "Enforced platform rules restricting role access (e.g., preventing restaurants from claiming donations and requiring NGO verification)."
+        "I built a shared Express API for ShareMyFood and DeliverMyFood.",
+        "I used atomic MongoDB updates to prevent two customers from reserving the last portion.",
+        "I added expiry checks and restored stock when donors rejected requests.",
+        "I implemented JWT authentication and role checks for donors, customers, NGOs and administrators."
       ],
-      tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "Docker", "REST API", "Microservices", "Nodemailer"],
-      demoUrl: "https://sharemyfood-a193h9az7-dattas-projects-41fd6ae5.vercel.app",
+      tech: ["React.js", "Node.js", "Express.js", "MongoDB Atlas", "Mongoose", "REST APIs", "JWT", "Role-based access control"],
+      demoUrl: "https://sharemyfood-dattahotur.vercel.app",
       githubUrl: "https://github.com/dattahotur/ShareMyFood_APP"
     },
     delivermyfood: {
       title: "Food Delivery and Logistics Management System",
       image: "/images/projects_images/deliveryapp.png",
-      description: "I connected order assignment and tracking through an API gateway so drivers can update delivery status.",
+      description: "DeliverMyFood lets riders claim approved ShareMyFood orders, confirm pickup and delivery, and track earnings.",
       challenges: [
-        "Constructed a status-machine for order tracking (Pending -> Accepted -> Picked Up -> Delivered) preventing race conditions during claims.",
-        "Implemented a robust direct withdrawal portal supporting instant payouts via Bank Account/UPI with strict format validation.",
-        "Built real-time dispatch alerts polling system to notify online riders when orders become available.",
-        "Designed policy enforcement features issuing warning banners and Infraction Panels to active drivers."
+        "I linked each delivery to its ShareMyFood order through the shared API.",
+        "I used MongoDB transactions to prevent duplicate assignments and double credits on delivery retries.",
+        "I built a rider dashboard with trip history, earnings and simulated withdrawals.",
+        "I added separate counts for active and resolved reports so riders can track issues after acknowledging warnings."
       ],
-      tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "Axios", "REST API", "Microservices", "Lucide Icons"],
-      demoUrl: "https://deliver-my-food-dn92xfonu-dattas-projects-41fd6ae5.vercel.app",
+      tech: ["React.js", "Node.js", "Express.js", "MongoDB Atlas", "Mongoose", "REST APIs", "JWT", "Axios"],
+      demoUrl: "https://delivermyfood-dattahotur.vercel.app",
       githubUrl: "https://github.com/dattahotur/Deliver_My_Food_APP"
     }
   };
@@ -128,6 +128,10 @@ export default function App() {
         "filter": "react"
       },
       {
+        "name": "Vite",
+        "filter": "frontend"
+      },
+      {
         "name": "Bootstrap",
         "filter": ""
       },
@@ -154,15 +158,15 @@ export default function App() {
       },
       {
         "name": "REST APIs",
-        "filter": "mongodb"
+        "filter": "rest"
       },
       {
-        "name": "Microservices",
-        "filter": "mongodb"
+        "name": "Role-based access control",
+        "filter": "rbac"
       },
       {
         "name": "JWT",
-        "filter": "mongodb"
+        "filter": "jwt"
       }
     ]
   },
@@ -172,6 +176,14 @@ export default function App() {
       {
         "name": "MongoDB",
         "filter": "mongodb"
+      },
+      {
+        "name": "MongoDB Atlas",
+        "filter": "atlas"
+      },
+      {
+        "name": "Mongoose",
+        "filter": "mongoose"
       },
       {
         "name": "MySQL",
@@ -262,21 +274,21 @@ export default function App() {
       id: "sharemyfood",
       title: "Food Redistribution and Donation Management Platform",
       image: "/images/projects_images/sharemyfood.jpeg",
-      desc: "I built REST APIs and role-based access so restaurants can offer surplus food and NGOs can claim it.",
+      desc: "ShareMyFood lets donors list surplus meals and customers or verified NGOs reserve portions for pickup or delivery.",
       techs: ["React", "Node.js", "MongoDB", "Express.js"],
-      dataTech: "react nodejs expressjs mongodb frontend tools",
+      dataTech: "react nodejs expressjs mongodb frontend tools rest jwt rbac mongoose atlas",
       github: "https://github.com/dattahotur/ShareMyFood_APP",
-      demo: "https://sharemyfood-a193h9az7-dattas-projects-41fd6ae5.vercel.app"
+      demo: "https://sharemyfood-dattahotur.vercel.app"
     },
     {
       id: "delivermyfood",
       title: "Food Delivery and Logistics Management System",
       image: "/images/projects_images/deliveryapp.png",
-      desc: "I connected order assignment and tracking through an API gateway so drivers can update delivery status.",
+      desc: "DeliverMyFood lets riders claim approved ShareMyFood orders, confirm pickup and delivery, and track earnings.",
       techs: ["React", "Express.js", "MongoDB", "JWT"],
-      dataTech: "react nodejs expressjs mongodb frontend tools",
+      dataTech: "react nodejs expressjs mongodb frontend tools rest jwt rbac mongoose atlas",
       github: "https://github.com/dattahotur/Deliver_My_Food_APP",
-      demo: "https://deliver-my-food-dn92xfonu-dattas-projects-41fd6ae5.vercel.app"
+      demo: "https://delivermyfood-dattahotur.vercel.app"
     },
     {"id": "portfolio", "title": "Personal Portfolio Website", "image": "/images/projects_images/portfolio.png", "desc": "I built an interactive terminal and a contact form that sends email with Nodemailer.", "techs": ["HTML", "CSS", "JavaScript", "Node.js", "Nodemailer"], "dataTech": "react frontend nodejs expressjs tools", "github": "https://github.com/dattahotur/My_Portfolio", "demo": "https://myprotfolio-gray-six.vercel.app/"}
   ];
@@ -315,9 +327,9 @@ export default function App() {
         setTerminalHistory(prev => [
           ...prev,
           { text: "Technical Skills:", type: "highlight" },
-          { text: "  Frontend  : HTML, CSS, JavaScript (ES6+), React.js", type: "system" },
-          { text: "  Backend   : Node.js, Express.js, REST APIs", type: "system" },
-          { text: "  Databases : MongoDB, MySQL", type: "system" },
+          { text: "  Frontend  : HTML, CSS, JavaScript (ES6+), React.js, Vite", type: "system" },
+          { text: "  Backend   : Node.js, Express.js, REST APIs, JWT, Role-based access control", type: "system" },
+          { text: "  Databases : MongoDB Atlas, Mongoose, MySQL", type: "system" },
           { text: "  Languages : Java, Python, JavaScript", type: "system" },
           { text: "  Tools     : Git & GitHub, VS Code, Vercel, Render", type: "system" }
         ]);
